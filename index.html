@@ -1,100 +1,35 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Special Birthday Surprise ❤️</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Little Surprise for You</title>
 <style>
-*{box-sizing:border-box}
-body{
-margin:0;
-min-height:100vh;
-font-family:Georgia,serif;
-background:linear-gradient(135deg,#260b2c,#9e285c,#f18cae);
-color:white;
-display:flex;
-justify-content:center;
-align-items:center;
-text-align:center;
-padding:20px;
-overflow-x:hidden;
-}
-.card{
-width:100%;
-max-width:450px;
-padding:35px 22px;
-border:1px solid #ffffff70;
-border-radius:25px;
-background:#ffffff20;
-box-shadow:0 10px 35px #0005;
-}
-h1{color:#ffe0ed;font-size:34px}
-.flowers{font-size:55px;margin:20px}
-p{font-size:18px;line-height:1.8}
-button{
-background:#ffd0e1;
-color:#8b2451;
-border:0;
-padding:15px 25px;
-border-radius:30px;
-font-size:17px;
-font-weight:bold;
-margin-top:15px;
-}
-#surprise{display:none;margin-top:25px}
-.heart{
-position:fixed;
-bottom:-30px;
-font-size:25px;
-animation:rise 7s linear forwards;
-pointer-events:none;
-}
-@keyframes rise{
-to{transform:translateY(-110vh) rotate(360deg);opacity:0}
-}
-</style>
-</head>
-<body>
-<div class="card">
-<div class="flowers">🌹🌷🌹</div>
-<h1>Happy Birthday ❤️</h1>
-<h2>To Someone Very Special ✨</h2>
-<p>Aaj ka din bohat khaas hai kyun ke aaj apka din hai 💗</p>
-
-<button onclick="openSurprise()">Open Your Surprise 💌</button>
-
-<div id="surprise">
-<h2>Dear Ap ❤️</h2>
-<p>
-Allah apki zindagi ko khushiyon se bhar de
-Apki har dua qabool ho aur ap hamesha muskurati rahen
-</p>
-<p>
-Apki smile bohat pyari hai aur apki eyes bhi bohat khoobsurat hain 🌸
-</p>
-<p>
-Meri dua hai ke Allah hamare rishte ko halal aur khoobsurat anjaam de
-Aur hum dono hamesha khush rahen ❤️
-</p>
-<div class="flowers">💐🌹💖🌷</div>
-<h2>Stay Blessed Always ❤️</h2>
+:root{--gold:#d89a25;--sun:#f3bd45;--ink:#58432c;--paper:#fffdf6;--pink:#f8e9d8}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Georgia,serif;color:var(--ink);background:radial-gradient(circle at top,#fffdf3,#f8e8c9 65%,#f2d8a8);display:flex;justify-content:center;padding:26px 15px}
+main{width:min(700px,100%);text-align:center}.card{background:#ffffffdf;border:1px solid #fff;border-radius:26px;padding:30px 22px;box-shadow:0 18px 50px #9a702522}.flowers{font-size:42px;letter-spacing:5px;margin:3px 0 12px}.sub{font:12px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#9a762f}h1{font-size:clamp(30px,7vw,46px);font-weight:normal;margin:10px 0;color:#a87316}.date{display:inline-block;margin:7px auto 12px;padding:9px 15px;border-radius:20px;background:#fff4d8;color:#90651c;font:14px Arial,sans-serif;letter-spacing:.4px}p{line-height:1.7;font-size:17px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}.envelope{border:1px solid #f0d9a7;background:#fffaf0;border-radius:18px;padding:18px 10px;min-height:112px;color:#795b28;font:15px Arial,sans-serif;cursor:pointer;transition:.2s}.envelope:active{transform:scale(.97)}.envelope span{display:block;font-size:28px;margin-bottom:9px}.letter{display:none;text-align:left;background:#fffaf0;border-radius:18px;padding:22px;margin-top:18px;border:1px solid #f0d9a7}.letter h2{text-align:center;color:#a87316;font-weight:normal}.letter p{font-size:17px}.close{display:block;margin:16px auto 0;border:0;background:#b8872c;color:white;padding:11px 20px;border-radius:22px;font-size:14px;cursor:pointer}.footer{font:12px Arial,sans-serif;color:#92784c;margin-top:20px}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.card{padding:25px 16px}}
+</style></head>
+<body><main><section class="card">
+<div class="flowers">🌻 🌼 🌻</div><div class="sub">A little something made just for you</div>
+<h1>A Little Surprise</h1>
+<div class="date">A special date in our story · 26 September 2023</div>
+<p>Dooriyan chahe jitni bhi hon, umeed hai ye choti si surprise apke din mein aik smile le aaye. Apka favourite sunflower bhi yahan hai, kyun ke kuch choti choti pasandein yaad rakhna bhi khaas hota hai. Jab dil kare, koi envelope open kar lena. 💛</p>
+<div class="grid">
+<button class="envelope" onclick="openLetter(0)"><span>💌</span>Open when you need a smile</button>
+<button class="envelope" onclick="openLetter(1)"><span>🌻</span>Open for a sunflower thought</button>
+<button class="envelope" onclick="openLetter(2)"><span>✨</span>Open when your day feels long</button>
+<button class="envelope" onclick="openLetter(3)"><span>🤍</span>Open for a little dua</button>
 </div>
-</div>
-
+<div class="letter" id="letter" aria-live="polite"><h2 id="letterTitle"></h2><p id="letterText"></p><button class="close" onclick="closeLetter()">Close envelope</button></div>
+<div class="footer">Made with care · 26 September 2023 · 🌻</div>
+</section></main>
 <script>
-function openSurprise(){
-document.getElementById("surprise").style.display="block";
-}
-function makeHeart(){
-let h=document.createElement("div");
-h.className="heart";
-h.innerHTML=["❤️","💖","💕","🌸","🌹"][Math.floor(Math.random()*5)];
-h.style.left=Math.random()*100+"vw";
-document.body.appendChild(h);
-setTimeout(()=>h.remove(),7000);
-}
-setInterval(makeHeart,500);
-</script>
-</body>
-</html>
+const notes=[
+['A little smile for you','I hope something small and lovely makes you smile today. You deserve kindness, calm moments, and reasons to feel happy. Sending a little sunflower sunshine your way. 🌻'],
+['A sunflower thought','Sunflowers turn towards the light. I hope you always find light, hope, and happiness in your days. And I remembered that sunflowers are your favourite. 💛'],
+['When the day feels long','Take a little pause, breathe, and be gentle with yourself. You do not have to make every moment perfect. I hope tomorrow feels lighter and brings you something good. ✨'],
+['A little dua','May Allah make things easy for you, protect your happiness, give you peace in your heart, and guide us towards what is best and halal. May He put barakah, understanding, and kindness in our future. Ameen. 🤍']
+];
+function openLetter(i){document.getElementById('letterTitle').textContent=notes[i][0];document.getElementById('letterText').textContent=notes[i][1];document.getElementById('letter').style.display='block';document.getElementById('letter').scrollIntoView({behavior:'smooth',block:'nearest'});}
+function closeLetter(){document.getElementById('letter').style.display='none';}
+</script></body></html>
